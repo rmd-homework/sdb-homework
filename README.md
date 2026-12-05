@@ -1,35 +1,26 @@
-# Домашнее задание к занятию "`Уязвимости и атаки на информационные системы`" - `Рудковский М.Д.`
+# Домашнее задание к занятию "`Защита сети`" - `Рудковский М.Д.`
 ---
 
 ### Задание 1
 ---
-![1](https://github.com/rmd-homework/sdb-homework/blob/main/img/1.png)
+![1](https://github.com/rmd-homework/sdb-homework/blob/main/img/11.png)
 ---
-https://www.exploit-db.com/exploits/17491?utm_source
+![2](https://github.com/rmd-homework/sdb-homework/blob/main/img/2.png)
 ---
-https://www.exploit-db.com/exploits/16922?utm_source
+![3](https://github.com/rmd-homework/sdb-homework/blob/main/img/3.png)
 ---
-https://www.exploit-db.com/exploits/16320?utm_source
+В логах fail2ban ничего не появилось т.к. сервис следит за ошибками аутентификации, а не за сетевым сканированием.
+В логах suricata мы видим и ip адрес машины с которой производилось сканирование и название утилиты для сканирования,
+а так же методы сканирования (т.е. получаем всю информацию о проходящем сканировании)
 ---
 ### Задание 2
 ---
-Режим SYN Scan предполагает отправку TCP-пакетов с установленным флагом SYN. Если порт открыт сервер отвечает
-пакетом SYN/ACK. Если порт закрыт, сервер отправляет RST. При этом полноценное TCP-соединение не устанавливается.
+![4](https://github.com/rmd-homework/sdb-homework/blob/main/img/4.png)
 ---
 ![5](https://github.com/rmd-homework/sdb-homework/blob/main/img/5.png)
-При FIN Scan отправляются TCP-пакеты с установленным флагом FIN. На закрытые порты сервер отвечает RST, а
-на открытые порты, как правило, не отвечает.
 ---
-![2](https://github.com/rmd-homework/sdb-homework/blob/main/img/2.png)
-При Xmas Scan отправляются TCP-пакеты с установленными флагами FIN, PSH и URG. Реакция сервера аналогична FIN
-сканированию: закрытые порты отвечают RST, а открытые обычно не отправляют ответа.
----
-![3](https://github.com/rmd-homework/sdb-homework/blob/main/img/3.png)
-UDP Scan отличается тем, что использует протокол UDP, не требующий предварительного установления соединения.
-Если порт открыт, сервер может отправить UDP-ответ. Если порт закрыт, обычно возвращается ICMP-сообщение 
-Destination Unreachable с кодом Port Unreachable. При отсутствии ответа порт определяется как открытый или 
-фильтруемый.
----
-![4](https://github.com/rmd-homework/sdb-homework/blob/main/img/4.png)
-
+Fail2ban после включения защиты для SSH среагировал после определенного количества неудачных попыток подключения и
+заблокировал доступ с данного адреса. В suricata так же отображается вся информация о подключении по ssh, 
+включая ip адрес вм с которой проводились попытки подбора пароля, алертинг не сработал т.к. не было создано
+правило для ssh.
 
